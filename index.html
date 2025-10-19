@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>20/10 Vui Vẻ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/mystyle.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* 🎥 Video nền */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* 💡 Gợi ý bấm */
+        #hint {
+            position: fixed;
+            top: 80%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgb(97, 24, 214);
+            font-size: 1.3em;
+            font-family: 'Segoe UI', sans-serif;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+            animation: blink 1.2s infinite;
+            z-index: 100;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* 🌸 Dòng chữ chúc */
+        #wish {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.2em;
+            color: #fff;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 0 0 20px #ff66cc, 0 0 40px #ff66cc;
+            opacity: 0;
+            z-index: 99;
+            transition: opacity 2s ease-in-out;
+        }
+
+        /* Khi hiển thị dòng chữ */
+        #wish.show {
+            opacity: 1;
+            animation: floatText 5s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -15px);
+                opacity: 0.9;
+            }
+        }
+
+        /* Lung linh */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.9; text-shadow: 0 0 15px #ff66cc; }
+            50% { opacity: 1; text-shadow: 0 0 30px #ffd6f5; }
+        }
+
+        #wish span {
+            display: inline-block;
+            animation: sparkle 1.5s infinite alternate;
+        }
+
+        /* ✨ Nút chuyển trang */
+        #nextButton {
+            display: none;
+            position: fixed;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff66cc, #ff99ff);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff99ff;
+            transition: 0.4s;
+            animation: fadeIn 2s ease-in-out forwards;
+            z-index: 101;
+        }
+
+        #nextButton:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 0 30px #ffffff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, 50px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🎥 Video nền động -->
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="VIDEO2.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ video nền.
+    </video>
+
+    <!-- 🌸 Dòng chữ chúc -->
+    <div id="wish">🌸<span>20/10</span> Thật chill & hãy là phiên bản hoàn hảo vô cuc...💐</div>
+
+    <!-- 💡 Gợi ý bấm -->
+    <div id="hint">ấn vô rồi giữ</div>
+
+    <!-- 💖 Nút chuyển trang -->
+    <button id="nextButton">👉 Tiếp tục</button>
+
+    <!-- NỘI DUNG GỐC -->
+    <div class="box">
+        <ul class="minbox">
+            <li id="min1"></li>
+            <li id="min2"></li>
+            <li id="min3"></li>
+            <li id="min4"></li>
+            <li id="min5"></li>
+            <li id="min6"></li>
+        </ul>
+        <ol class="maxbox">
+            <li id="max1"></li>
+            <li id="max2"></li>
+            <li id="max3"></li>
+            <li id="max4"></li>
+            <li id="max5"></li>
+            <li id="max6"></li>
+        </ol>
+    </div>
+
+    <!-- Âm thanh -->
+    <audio id="player" loop>
+        <source src="NHAC2.mp3" type="audio/mp3">
+    </audio>
+
+    <script src="./config.js"></script>
+    <script src="./js/main.js"></script>
+
+    <script>
+        const audio = document.getElementById('player');
+        const hint = document.getElementById('hint');
+        const wish = document.getElementById('wish');
+        const nextButton = document.getElementById('nextButton');
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted) {
+                audio.play().then(() => {
+                    hint.style.display = 'none'; // Ẩn gợi ý
+                    wish.classList.add('show'); // Hiện dòng chữ chúc
+                    musicStarted = true;
+
+                    // Sau 10 giây -> hiện nút "Tiếp tục"
+                    setTimeout(() => {
+                        nextButton.style.display = "block";
+                    }, 20000);
+                }).catch(err => console.error('Không thể phát nhạc:', err));
+            }
+        }
+
+        // Khi bấm hoặc chạm vào màn hình → bắt đầu nhạc + hiển thị
+        document.body.addEventListener('click', startMusic);
+        document.body.addEventListener('touchstart', startMusic);
+
+        // Khi bấm nút → chuyển trang khác
+        nextButton.addEventListener('click', () => {
+            window.location.href = "https://ptkietdotcom.wordpress.com"; // 👉 Đổi thành trang bạn muốn
+        });
+    </script>
+</body>
+</html>
